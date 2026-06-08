@@ -1,6 +1,7 @@
 name: Build and Publish
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - main  # Trigger on push to the main branch
@@ -20,9 +21,9 @@ jobs:
 
       - name: Publish the executable
         run: |
-          if (Test-Path target\x86_64-pc-windows-gnu\release\find-process-or-window-title.exe) {
+          if (Test-Path target\x86_64-pc-windows-gnu\release\rf2-unusual-window-monitor.exe) {
               mkdir release
-              copy target\x86_64-pc-windows-gnu\release\find-process-or-window-title.exe release\
+              copy target\x86_64-pc-windows-gnu\release\rf2-unusual-window-monitor.exe release\
           } else {
               Write-Host "Executable not found!"
               exit 1
@@ -31,5 +32,5 @@ jobs:
       - name: Upload the executable
         uses: actions/upload-artifact@v4
         with:
-          name: find-process-or-windows-title
-          path: release\find-process-or-windows-title.exe
+          name: rf2-unusual-window-monitor
+          path: release\rf2-unusual-window-monitor.exe
